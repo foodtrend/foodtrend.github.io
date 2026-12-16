@@ -130,6 +130,7 @@ h2{font-size:clamp(26px,6.6vw,38px);line-height:1.28;font-weight:800;letter-spac
 .dl a:hover{border-color:var(--blue)}
 .dl small{display:block;font-size:13px;font-weight:700;color:var(--mute)}.dl b{font-size:18px}.dl i{font-style:normal;font-weight:800;color:var(--blue);white-space:nowrap}
 @media (min-width:720px){.dl{grid-template-columns:1fr 1fr}}
+.clean{margin-top:18px;background:#fff;border:1px solid var(--line);border-radius:20px;padding:22px 22px 20px}.clean .ct{display:block;font-size:17px;font-weight:800}.clean .cs{display:block;font-size:13px;color:var(--mute);margin:4px 0 14px}.clean .cl{display:grid;gap:8px}.ci{display:grid;grid-template-columns:1fr auto;gap:12px;align-items:center;background:var(--bg);border-radius:12px;padding:12px 14px;font-size:14.5px;line-height:1.5}.ci .tg{font-size:12px;font-weight:800;border-radius:8px;padding:5px 9px;white-space:nowrap}.ci.x .q{color:var(--mute);text-decoration:line-through}.ci.x .tg{background:#FDECEC;color:#E5484D}.ci.o .q{font-weight:600}.ci.o .tg{background:var(--blue-l);color:var(--blue)}
 .mail{margin-top:16px;background:var(--bg);border:1px solid var(--line);border-radius:18px;padding:18px 20px}.mail p{font-size:15px;color:var(--sub);margin-bottom:12px;line-height:1.6}.mail a{width:100%}
 .sfband{margin-top:40px;display:grid;gap:12px;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
 .sfrow{overflow:hidden}.sftrack{display:flex;gap:12px;width:max-content;animation:sfm 120s linear infinite}.sfrow.r .sftrack{animation-direction:reverse;animation-duration:130s}
@@ -283,6 +284,17 @@ footer{padding:36px 0 120px;font-size:13px;color:var(--mute);text-align:center}
       <div class="n"><strong>문장 단위 정제</strong><span>광고 · 홍보 · 정보성 · 무관 게시물을 문장 단위로 검수해 제외 (예시 리포트 기준 수집 47.9만 건 중 분석 대상 14.8만~19.8만 건)</span></div>
       <div class="n"><strong>VOC 원문 제공</strong><span>리포트에 인용된 모든 VOC에 원문 링크 제공</span></div>
       <div class="n"><strong>검색량 추이</strong><span>네이버 · 구글 월별 검색량 기반 시장 추이 별도 제공</span></div>
+    </div>
+    <div class="clean">
+      <b class="ct">이런 글은 빼고, 이런 글만 셉니다</b>
+      <span class="cs">머랭롤 리포트 원문에서 그대로 옮김 · 가게 이름은 ○○로 가림</span>
+      <div class="cl">
+        <div class="ci x"><span class="q">#협찬 (○○ 근처 디저트 카페 찾는다면 저장) … 분위기 좋은 카페 한 곳 소개할게요.</span><span class="tg">뺌 · 협찬</span></div>
+        <div class="ci x"><span class="q">○○샵의 첫번째 머랭롤 입니다. … 더욱 맛있게 즐기실 수 있을거에요!</span><span class="tg">뺌 · 가게 계정</span></div>
+        <div class="ci x"><span class="q">동대문 ○○ 머랭롤케익 찐후기 - 가격, 웨이팅 …</span><span class="tg">뺌 · 협찬 표기</span></div>
+        <div class="ci o"><span class="q">딸기머랭롤은 겉은 파삭하고 안은 폭신 쫀득해서 식감이 너무 좋았고요</span><span class="tg">남김 · 소비자</span></div>
+        <div class="ci o"><span class="q">머랭롤케익 먹으려고 동대문 갔다가 품절돼서</span><span class="tg">남김 · 소비자</span></div>
+      </div>
     </div>
   </div>
 </section>
