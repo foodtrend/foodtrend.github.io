@@ -352,5 +352,36 @@ new IntersectionObserver(e => { priceIn = e[0].isIntersecting; upd(); }).observe
 <!-- 방문 · PDF 다운로드 · 신청 클릭 집계 (GoatCounter, 쿠키 없음) -->
 <script>window.goatcounter = { path: function () { return location.pathname || "/"; } };</script>
 <script data-goatcounter="https://foodtrend.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<!-- 칸 도달 집계: 방문자가 어느 칸까지 내려 봤는지 칸마다 한 번씩 센다 -->
+<script>
+(function () {
+  const seen = new Set();
+  const send = (path, title) => {
+    if (window.goatcounter && window.goatcounter.count) window.goatcounter.count({ path, title, event: true });
+    else setTimeout(() => send(path, title), 500);
+  };
+  const steps = [
+    ['.pains-s', 'seen-1-pains', '칸 도달 · 1 불만 카드'],
+    ['#menu', 'seen-2-menu', '칸 도달 · 2 급상승 F&B 리포트'],
+    ['#trend', 'seen-3-trend', '칸 도달 · 3 카테고리 트렌드 리포트'],
+    ['#samples', 'seen-5-samples', '칸 도달 · 5 샘플 리포트'],
+    ['#apply', 'seen-6-apply', '칸 도달 · 6 가격 · 신청']
+  ];
+  const onSee = obs => es => es.forEach(e => {
+    if (!e.isIntersecting) return;
+    const s = e.target.dataset.seen;
+    if (seen.has(s)) return;
+    seen.add(s); obs().unobserve(e.target); send(s, e.target.dataset.seenTitle);
+  });
+  // 칸 윗부분이 화면 위쪽 70% 안에 들어오면 도달로 센다
+  const io = new IntersectionObserver(onSee(() => io), { rootMargin: '0px 0px -30% 0px' });
+  // 맨 끝(푸터)은 화면 위쪽까지 못 올라오므로 조금이라도 보이면 센다
+  const ioEnd = new IntersectionObserver(onSee(() => ioEnd));
+  const watch = (obs, el, path, title) => { if (!el) return; el.dataset.seen = path; el.dataset.seenTitle = title; obs.observe(el); };
+  steps.forEach(([sel, path, title]) => watch(io, document.querySelector(sel), path, title));
+  watch(io, document.querySelector('#samples') && document.querySelector('#samples').previousElementSibling, 'seen-4-data', '칸 도달 · 4 데이터 · 정제 예시');
+  watch(ioEnd, document.querySelector('footer'), 'seen-7-end', '칸 도달 · 7 맨 끝');
+})();
+</script>
 </body>
 </html>
